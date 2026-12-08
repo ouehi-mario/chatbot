@@ -11,14 +11,15 @@ Chatbot qui répond aux questions à partir des 27 photos de pages de quiz (1 36
 | `data/corpus.jsonl` | Corpus unifié, une fiche par question → utilisé par le RAG |
 | `data/corpus.md` | Le même corpus, lisible (trié de 1 à 1362) |
 | `build_index.py` | Reconstruit le corpus depuis `data/pages/` + contrôle (doublons / numéros manquants) |
-| `rag.py` | Recherche BM25 (insensible aux accents) + génération avec Claude ; CLI |
+| `rag.py` | Recherche BM25 (insensible aux accents) + génération avec OpenRouter ; CLI |
+| `providers.py` | Appel à OpenRouter (modèles gratuits, choix automatique) |
 | `app.py` | Interface de chat Streamlit, avec les sources affichées |
 
 ## Fonctionnement (RAG)
 
 1. **Retrieval** : la question est normalisée (minuscules, sans accents, mots vides retirés) puis comparée aux 1 362 fiches avec BM25 → 12 meilleures fiches.
 2. **Augmentation** : ces fiches sont injectées dans le prompt.
-3. **Génération** : Claude (`claude-opus-5-5`) répond en français en citant les fiches (`[Q1341]`), sans rien inventer.
+3. **Génération** : un modèle gratuit d'OpenRouter répond en français en citant les fiches (`[Q1341]`), sans rien inventer.
    Sans clé API, le bot passe en **mode extractif** : il renvoie la réponse de la meilleure fiche.
 
 ## Lancer
@@ -27,13 +28,16 @@ Chatbot qui répond aux questions à partir des 27 photos de pages de quiz (1 36
 pip install -r requirements.txt
 ```
 
-Le modèle de langage se règle dans `.env` (`LLM_PROVIDER`) :
+Le modèle de langage est fourni par OpenRouter. Dans `.env` (en local) ou dans les Secrets de Streamlit Cloud :
 
-- `openrouter` (par défaut, gratuit) : collez une clé gratuite de https://openrouter.ai/keys dans `OPENROUTER_API_KEY`.
-  `OPENROUTER_MODEL` vide = choix automatique parmi les modèles gratuits (3 essais si un modèle est saturé).
-  Attention : les modèles gratuits peuvent être servis par des hébergeurs qui conservent les questions.
-- `claude` (payant) : `ANTHROPIC_API_KEY`.
-- `ollama`, `groq`, `gemini` : autres options gratuites, voir `providers.py`.
+```toml
+OPENROUTER_API_KEY = "votre-clé"   # gratuite sur https://openrouter.ai/keys
+OPENROUTER_MODEL = ""              # optionnel ; vide = choix automatique parmi les modèles gratuits
+```
+
+Une seule requête par question, pour préserver le quota gratuit (50 questions/jour, ou 1 000 après
+10 $ de crédits achetés une fois). Si le modèle est saturé ou le quota atteint, le bot répond avec la fiche.
+Attention : les modèles gratuits peuvent être servis par des hébergeurs qui conservent les questions.
 
 ```powershell
 streamlit run app.py

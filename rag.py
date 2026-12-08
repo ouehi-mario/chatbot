@@ -1,4 +1,4 @@
-"""Moteur RAG : recherche BM25 sur le corpus + génération de réponse avec Claude.
+"""Moteur RAG : recherche BM25 sur le corpus + génération de réponse avec OpenRouter.
 
 Sans clé API (ou si l'appel échoue), le chatbot répond en mode extractif :
 il renvoie directement la réponse de la fiche la plus pertinente.
@@ -21,10 +21,8 @@ from pathlib import Path
 
 from providers import get_provider
 
-MODEL = "claude-opus-5-5"
-MAX_HISTORY = 12                # previous turns sent back (text only)
-MAX_QUESTION = 2000             # characters
-JOB_TTL_S = 3600                # non utilisé : le chatbot n'a pas de tâches en arrière-plan
+MAX_HISTORY = 12                # messages précédents renvoyés au modèle (texte seulement)
+MAX_QUESTION = 2000             # caractères
 
 CORPUS = Path(__file__).parent / "data" / "corpus.jsonl"
 ENV_FILE = Path(__file__).parent / ".env"
@@ -140,7 +138,7 @@ class Chatbot:
     def __init__(self, k: int = 12):
         self.retriever = Retriever()
         self.k = k
-        self.provider, self.llm_error = get_provider(claude_model=MODEL)
+        self.provider, self.llm_error = get_provider()
 
     @property
     def llm_available(self) -> bool:

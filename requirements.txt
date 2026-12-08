@@ -1,2 +1,1 @@
-anthropic
 streamlit>=1.68
