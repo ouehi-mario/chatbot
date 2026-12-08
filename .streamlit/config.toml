@@ -1,0 +1,75 @@
+# Thème « cahier de révision » : tons papier, titres serif (Fraunces), accent orange brûlé.
+# Basé sur le modèle warm-editorial de Streamlit (contrastes vérifiés), clair + sombre.
+
+[theme]
+font = "'Instrument Sans':https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap"
+headingFont = "'Fraunces':https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..600&display=swap"
+baseFontSize = 15
+baseFontWeight = 400
+headingFontSizes = ["36px", "22px", "17px", "15px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.6rem"
+metricValueFontWeight = 600
+baseRadius = "large"
+buttonRadius = "full"
+showSidebarBorder = false
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "3rem"
+
+[theme.sidebar]
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+
+[theme.light]
+primaryColor = "#C2410C"
+backgroundColor = "#FBF9F4"
+secondaryBackgroundColor = "#F2EDE3"
+codeBackgroundColor = "#F2EDE3"
+textColor = "#1F1A14"
+linkColor = "#B23C0B"
+borderColor = "#E5DDCF"
+codeTextColor = "#4A4036"
+blueColor = "#0369A1"
+greenColor = "#3F7D20"
+yellowColor = "#B7791F"
+orangeColor = "#C2410C"
+redColor = "#B91C1C"
+violetColor = "#7C3AED"
+grayColor = "#7A7268"
+
+[theme.dark]
+primaryColor = "#C8501E"
+backgroundColor = "#15130F"
+secondaryBackgroundColor = "#211D18"
+codeBackgroundColor = "#211D18"
+textColor = "#EEE8DE"
+linkColor = "#F0956A"
+borderColor = "#342E26"
+codeTextColor = "#D6CDBF"
+blueColor = "#3A9BDA"
+greenColor = "#7DB45A"
+yellowColor = "#D9A53A"
+orangeColor = "#E0703A"
+redColor = "#EF6A5A"
+violetColor = "#A58BF0"
+grayColor = "#948B80"
+
+[theme.light.sidebar]
+backgroundColor = "#F4EFE6"
+secondaryBackgroundColor = "#EAE3D6"
+codeBackgroundColor = "#EAE3D6"
+textColor = "#1F1A14"
+borderColor = "#E0D7C7"
+primaryColor = "#C2410C"
+linkColor = "#B23C0B"
+
+[theme.dark.sidebar]
+backgroundColor = "#1A1713"
+secondaryBackgroundColor = "#26211B"
+codeBackgroundColor = "#26211B"
+textColor = "#EEE8DE"
+borderColor = "#342E26"
+primaryColor = "#C8501E"
+linkColor = "#F0956A"
