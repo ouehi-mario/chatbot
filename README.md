@@ -1,6 +1,8 @@
 # Chatbot RAG – Quiz de culture générale
 
-Chatbot qui répond aux questions à partir des 27 photos de pages de quiz (1 362 questions/réponses).
+Chatbot qui répond aux questions à partir des 27 photos de pages de quiz (1 363 questions/réponses).
+
+Conçu par **OUEHI GUY-MARIO**.
 
 ## Structure
 

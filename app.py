@@ -122,7 +122,7 @@ with st.sidebar:
         st.metric("Fiches", f"{len(docs):,}".replace(",", " "), border=True)
         st.metric("Pages", len({d["source"] for d in docs}), border=True)
     if bot.llm_available:
-        st.badge(bot.provider.label, icon=":material/auto_awesome:", color="green")
+        st.badge("Assistant IA actif", icon=":material/auto_awesome:", color="green")
     else:
         st.badge("Mode extractif", icon=":material/bolt:", color="orange")
         st.caption(bot.llm_error)
@@ -150,6 +150,11 @@ with st.sidebar:
             st.markdown(f"**{d['answer']}**")
         st.button("Autre question", icon=":material/shuffle:", type="tertiary",
                   on_click=new_challenge)
+
+    st.space("small")
+    st.caption(":material/design_services: Conçu par **OUEHI GUY-MARIO**")
+    st.link_button("WhatsApp : 05 54 82 68 02", "https://wa.me/2250554826802",
+                   icon=":material/chat:", type="tertiary")
 
 
 # ---------- conversation ----------
